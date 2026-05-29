@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Scout",
+  "version": "1.0",
+  "description": "Agentic AI browser research assistant",
+
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "http://127.0.0.1:8000/*"
+  ],
+
+  "icons": {
+    "16": "scout.png",
+    "32": "scout.png",
+    "48": "scout.png",
+    "128": "scout.png"
+  },
+
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Scout",
+    "default_icon": {
+      "16": "scout.png",
+      "32": "scout.png"
+    }
+  }
+}

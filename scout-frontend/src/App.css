@@ -1,0 +1,329 @@
+:root {
+  --bg: #1f1304;
+  --card: rgba(255, 255, 255, 0.94);
+  --card-soft: rgba(255, 255, 255, 0.78);
+  --text: #24170a;
+  --muted: #7c6a55;
+  --line: rgba(180, 120, 40, 0.22);
+  --primary: #f97316;
+  --primary-dark: #c2410c;
+  --accent: #facc15;
+  --shadow: 0 18px 45px rgba(31, 19, 4, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 360px;
+  min-width: 360px;
+  max-width: 360px;
+  min-height: 520px;
+  background:
+    radial-gradient(circle at top left, rgba(250, 204, 21, 0.28), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.24), transparent 32%),
+    var(--bg);
+  color: var(--text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+#root {
+  width: 100%;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      135deg,
+      #f97316,
+      #f59e0b,
+      #facc15
+    );
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: auto -35px -45px auto;
+  width: 130px;
+  height: 130px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.hero-card h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  opacity: 0.84;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 285px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.82rem;
+}
+
+.panel,
+.response-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  padding: 14px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.prompt-input {
+  width: 100%;
+  height: 128px;
+  resize: none;
+  border: 1px solid rgba(180, 120, 40, 0.28);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 13px;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.prompt-input:focus {
+  outline: none;
+  border-color: rgba(249, 115, 22, 0.62);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.13);
+  transform: translateY(-1px);
+}
+
+.prompt-input::placeholder {
+  color: #a8a29e;
+}
+
+.primary-button {
+  width: 100%;
+  margin-top: 12px;
+  border: none;
+  border-radius: 15px;
+  padding: 12px 16px;
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      #f59e0b
+    );
+  color: white;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+  box-shadow: 0 12px 24px rgba(249, 115, 22, 0.25);
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.primary-button:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.quick-actions button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card-soft);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.quick-actions button span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 11px;
+  background: rgba(250, 204, 21, 0.28);
+  color: var(--primary-dark);
+  font-size: 0.86rem;
+}
+
+.quick-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(249, 115, 22, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.quick-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.response-card {
+  padding: 14px;
+}
+
+.response-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.response-header h2 {
+  margin: 0;
+  font-size: 0.96rem;
+  letter-spacing: -0.02em;
+}
+
+.task-pill {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(250, 204, 21, 0.22);
+  color: var(--primary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.task-pill span {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.response-box {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  padding: 13px;
+  border-radius: 15px;
+  background: rgba(255, 251, 235, 0.9);
+  border: 1px solid rgba(180, 120, 40, 0.16);
+  color: #2b1b09;
+  font-size: 0.8rem;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 3px solid rgba(249, 115, 22, 0.16);
+  border-top-color: var(--primary);
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.38);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
