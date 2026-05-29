@@ -93,6 +93,14 @@ npm install
 npm run build
 ```
 
+4. Configure Environment Variables
+
+Create a `.env` file inside the `scout-frontend` directory and add:
+
+```env
+VITE_API_URL=backend_URL
+```
+
 ---
 
 # Load Chrome Extension
@@ -114,22 +122,19 @@ scout-frontend/build
 
 The ScoutAI extension should now appear in Chrome.
 
-
 # Docker Setup
 
 1. Build Backend Docker Image
 
 Run the following command inside the `scout-backend` directory:
 
-```bash id="7mly9o"
+```bash
 docker build -t scout-backend .
 ```
 
----
-
 2. Run Docker Container
 
-```bash id="j7vh2r"
+```bash
 docker run \
   --name scout \
   -p 8000:8000 \
@@ -137,6 +142,20 @@ docker run \
   scout-backend
 ```
 
+## Preview
+
+### Summarization
+
+<img src="./assets/summarize.jpg" width="100%" alt="Scout AI Summarization Preview" />
+
 ---
 
+### Key Points Extraction
 
+<img src="./assets/key-points.jpg" width="100%" alt="Scout AI Key Points Preview" />
+
+---
+
+### Flashcards Generation
+
+<img src="./assets/flashcards.jpg" width="100%" alt="Scout AI Flashcards Preview" />
