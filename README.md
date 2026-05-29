@@ -1,20 +1,37 @@
-# ScoutAI Chrome Extension
+# Scout
+
+## Overview
+
+Scout is a browser-native AI assistant designed to transform unstructured web content into contextual intelligence. The platform combines a lightweight Chrome extension frontend with a scalable FastAPI backend to enable real-time webpage analysis using large language models. Scout captures webpage context directly from the active browser session, processes the extracted content through an AI orchestration layer, and returns structured insights directly inside the browser experience.
+
+---
+
+# Core Capabilities
+
+* Real-time webpage content extraction
+* AI-powered summarization and contextual analysis
+* Browser-native interaction workflow
+* OpenAI API integration
+* Low-latency frontend/backend communication
+* Extensible prompt engineering pipeline
+
+---
 
 ## Backend Setup
 
-### 1. Navigate to Backend Folder
+1. Navigate to Backend Folder
 
 ```bash
 cd scout-backend
 ```
 
-### 2. Create Virtual Environment
+2. Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate Virtual Environment
+3. Activate Virtual Environment
 
 #### Windows
 
@@ -28,13 +45,13 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-### 4. Install Dependencies
+4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+5. Configure Environment Variables
 
 Create a `.env` file inside the `scout-backend` directory and add:
 
@@ -42,7 +59,7 @@ Create a `.env` file inside the `scout-backend` directory and add:
 OPENAI_API_KEY=your_openai_api_key
 ```
 
-### 6. Run Backend Server
+6. Run Backend Server
 
 ```bash
 uvicorn main:app --reload
@@ -58,19 +75,19 @@ http://127.0.0.1:8000
 
 # Frontend Setup
 
-### 1. Navigate to Frontend Folder
+1. Navigate to Frontend Folder
 
 ```bash
 cd scout-frontend
 ```
 
-### 2. Install Dependencies
+2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Build Chrome Extension
+3. Build Chrome Extension
 
 ```bash
 npm run build
@@ -96,3 +113,30 @@ scout-frontend/build
 ```
 
 The ScoutAI extension should now appear in Chrome.
+
+
+# Docker Setup
+
+1. Build Backend Docker Image
+
+Run the following command inside the `scout-backend` directory:
+
+```bash id="7mly9o"
+docker build -t scout-backend .
+```
+
+---
+
+2. Run Docker Container
+
+```bash id="j7vh2r"
+docker run \
+  --name scout \
+  -p 8000:8000 \
+  --env-file .env \
+  scout-backend
+```
+
+---
+
+
