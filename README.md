@@ -17,104 +17,56 @@ Scout is a browser-native AI assistant designed to transform unstructured web co
 
 ---
 
-## Backend Setup
+## Project Setup
+1. Navigate to backend `scout-backend/` and create and activate a Python virtual environment.
 
-1. Navigate to Backend Folder
-
-```bash
-cd scout-backend
-```
-
-2. Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-3. Activate Virtual Environment
-
-#### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-#### Mac/Linux
-
-```bash
-source venv/bin/activate
-```
-
-4. Install Dependencies
+2. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-5. Configure Environment Variables
+3. Copy `.env.example` to `.env` in the backend directory and add your OpenAI API key to it.
 
-Create a `.env` file inside the `scout-backend` directory and add:
+### Run the backend
 
-```env
-OPENAI_API_KEY=your_openai_api_key
-```
-
-6. Run Backend Server
+From `scout-backend/`, run:
 
 ```bash
 uvicorn main:app --reload
 ```
 
-Backend will run at:
-
-```bash
-http://127.0.0.1:8000
-```
-
 ---
 
-# Frontend Setup
+# Run the frontend
 
-1. Navigate to Frontend Folder
-
-```bash
-cd scout-frontend
-```
-
-2. Install Dependencies
+1. Navigate to `scout-frontend/` directory and install dependencies:
 
 ```bash
 npm install
 ```
 
-3. Build Chrome Extension
+2. Copy `.env.example` to `.env` in the frontend directory.
+
+3. Build Chrome extension
 
 ```bash
 npm run build
-```
-
-4. Configure Environment Variables
-
-Create a `.env` file inside the `scout-frontend` directory and add:
-
-```env
-VITE_API_URL=backend_URL
 ```
 
 ---
 
 # Load Chrome Extension
 
-1. Open Google Chrome
-2. Go to:
+1. Open Google Chrome. Go to:
 
 ```bash
 chrome://extensions
 ```
 
-3. Enable **Developer Mode**
-4. Click **Load unpacked**
-5. Select:
+2. Enable **Developer Mode**
+3. Click **Load unpacked**
+4. Select:
 
 ```bash
 scout-frontend/build
@@ -126,7 +78,7 @@ The ScoutAI extension should now appear in Chrome.
 
 1. Build Backend Docker Image
 
-Run the following command inside the `scout-backend` directory:
+Run the following command inside the `scout-backend/` directory:
 
 ```bash
 docker build -t scout-backend .
