@@ -18,6 +18,7 @@ app.add_middleware(
 
 app.include_router(main_router)
 
+
 @app.get("/")
 def home():
-    return {"message": "Scout backend is running"}
+    return {"message": "scout backend is running"}

@@ -2,7 +2,12 @@ from fastapi import APIRouter
 
 from schemas.request_schemas import ChatRequest, PageRequest, AgentRequest
 from services.openai_service import ask_openai
-from prompts.page_prompts import webpage_summary_prompt
+from prompts.page_prompts import (
+    webpage_summary_prompt,
+    key_points_prompt,
+    flashcards_prompt,
+    agent_prompt,
+)
 
 router = APIRouter()
 
@@ -11,7 +16,7 @@ router = APIRouter()
 def chat(data: ChatRequest):
     response = ask_openai(
         system_prompt="You are Scout, a helpful AI assistant.",
-        user_prompt=data.text
+        user_prompt=data.text,
     )
 
     return {"response": response}
@@ -22,12 +27,12 @@ def summarize_page(data: PageRequest):
     prompt = webpage_summary_prompt(
         title=data.title,
         url=data.url,
-        text=data.text
+        text=data.text,
     )
 
     summary = ask_openai(
         system_prompt="You summarize webpages clearly and helpfully.",
-        user_prompt=prompt
+        user_prompt=prompt,
     )
 
     return {"summary": summary}
@@ -35,21 +40,15 @@ def summarize_page(data: PageRequest):
 
 @router.post("/key-points")
 def key_points(data: PageRequest):
-    prompt = f"""
-You are Scout, an AI browser research assistant.
-
-Extract the most important key points from this webpage.
-
-Title: {data.title}
-URL: {data.url}
-
-Text:
-{data.text[:12000]}
-"""
+    prompt = key_points_prompt(
+        title=data.title,
+        url=data.url,
+        text=data.text,
+    )
 
     result = ask_openai(
         system_prompt="You extract clean, useful key points from webpages.",
-        user_prompt=prompt
+        user_prompt=prompt,
     )
 
     return {"key_points": result}
@@ -57,25 +56,15 @@ Text:
 
 @router.post("/flashcards")
 def flashcards(data: PageRequest):
-    prompt = f"""
-You are Scout, an AI study assistant.
-
-Create 5 useful flashcards from this webpage.
-
-Format:
-Q: ...
-A: ...
-
-Title: {data.title}
-URL: {data.url}
-
-Text:
-{data.text[:12000]}
-"""
+    prompt = flashcards_prompt(
+        title=data.title,
+        url=data.url,
+        text=data.text,
+    )
 
     result = ask_openai(
         system_prompt="You create helpful study flashcards.",
-        user_prompt=prompt
+        user_prompt=prompt,
     )
 
     return {"flashcards": result}
@@ -111,35 +100,17 @@ def agent(data: AgentRequest):
     else:
         task = "general"
 
-    prompt = f"""
-You are Scout, an agentic AI browser assistant.
-
-The user asked:
-{data.user_goal}
-
-Detected task:
-{task}
-
-Current webpage:
-
-Title: {data.title}
-URL: {data.url}
-
-Page text:
-{data.text[:12000]}
-
-Your job:
-- Understand the user's goal
-- Use the detected task to choose the best response format
-- Complete the task clearly and helpfully
-"""
+    prompt = agent_prompt(
+        user_goal=data.user_goal,
+        task=task,
+        title=data.title,
+        url=data.url,
+        text=data.text,
+    )
 
     result = ask_openai(
         system_prompt="You are Scout, an agentic browser assistant that chooses the best task based on user intent.",
-        user_prompt=prompt
+        user_prompt=prompt,
     )
 
-    return {
-        "task": task,
-        "result": result
-    }
+    return {"task": task, "result": result}
